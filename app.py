@@ -64,7 +64,7 @@ except FileNotFoundError:
 with st.sidebar:
     st.image("https://img.icons8.com/clouds/200/000000/spam.png")
     st.title("About")
-    st.info("This AI-powered tool classifies SMS messages as 'Spam' or 'Ham' (Not Spam) using Machine Learning.")
+    st.info("This tool classifies SMS messages as 'Spam' or 'Ham' (Not Spam) using Machine Learning.")
     st.markdown("---")
     st.markdown("### How it works:")
     st.write("1. Pre-processes text (Stemming & Stopwords)")
