@@ -171,6 +171,11 @@ Available on:
 
 ---
 
+## 🚀 Live Demo
+https://sms-spam-classifier-2m5x.onrender.com/
+
+---
+
 # 👨‍💻 Author
 
 ## Dev Bhardwaj
