@@ -6,7 +6,8 @@ from nltk.corpus import stopwords
 from nltk.stem.porter import PorterStemmer
 
 # Page configuration
-st.set_page_config(page_title="SMS Spam Detector", page_icon="📩", layout="wide")
+st.set_page_config(page_title="SMS Spam Detector",
+                   page_icon="📩", layout="wide")
 
 # # Custom CSS for better styling
 st.markdown("""
@@ -27,23 +28,30 @@ st.markdown("""
         text-align: center;
     }
     </style>
-    """, unsafe_allow_html=True) # Changed from 'unsafe_allow_all_headers'
+    """, unsafe_allow_html=True)  # Changed from 'unsafe_allow_all_headers'
 
 # Pre-download NLTK data
+
+
 @st.cache_resource
 def load_nltk():
     nltk.download('punkt')
+    nltk.download('punkt_tab')
     nltk.download('stopwords')
+
 
 load_nltk()
 ps = PorterStemmer()
+
 
 def transform_text(text):
     text = text.lower()
     text = nltk.word_tokenize(text)
     y = [i for i in text if i.isalnum()]
-    text = [i for i in y if i not in stopwords.words('english') and i not in string.punctuation]
+    text = [i for i in y if i not in stopwords.words(
+        'english') and i not in string.punctuation]
     return " ".join([ps.stem(i) for i in text])
+
 
 # Load models safely
 try:
@@ -70,7 +78,8 @@ st.markdown("Check if your messages are safe or suspicious in seconds.")
 col1, col2 = st.columns([2, 1])
 
 with col1:
-    input_sms = st.text_area('Paste your SMS content below:', height=200, placeholder="Type message here...")
+    input_sms = st.text_area(
+        'Paste your SMS content below:', height=200, placeholder="Type message here...")
 
     if st.button('Analyze Message'):
         if input_sms.strip():
@@ -94,4 +103,4 @@ with col2:
     st.markdown("### Statistics")
     st.write("Model Accuracy: ~97%")
     st.write("Vectorization: TF-IDF")
-    st.write("Classification: MultinomialNB") # Or whatever model you used
+    st.write("Classification: MultinomialNB")  # Or whatever model you used
